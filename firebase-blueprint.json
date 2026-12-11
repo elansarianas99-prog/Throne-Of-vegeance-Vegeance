@@ -1,0 +1,94 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Saved character customization and chapter progress for a player.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Character display name.",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "hairStyle": {
+          "type": "string",
+          "enum": ["short", "long", "bald", "cap"],
+          "description": "Selected hairstyle."
+        },
+        "hairColor": {
+          "type": "string",
+          "maxLength": 7,
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Hex hair color."
+        },
+        "skinColor": {
+          "type": "string",
+          "maxLength": 7,
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Hex skin color."
+        },
+        "tunicColor": {
+          "type": "string",
+          "maxLength": 7,
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Hex tunic color."
+        },
+        "beard": {
+          "type": "boolean",
+          "description": "Whether the character has a beard."
+        },
+        "shareFace": {
+          "type": "boolean",
+          "description": "Whether tiny face thumbnail is shared live in multiplayer."
+        },
+        "faceThumb": {
+          "type": "string",
+          "maxLength": 8000,
+          "description": "Optional compact 36px data URL face thumbnail."
+        },
+        "chapterStep": {
+          "type": "string",
+          "enum": ["creator", "house", "city", "guild", "cart", "cave", "complete"],
+          "description": "Current story chapter progress."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "hairStyle",
+        "hairColor",
+        "skinColor",
+        "tunicColor",
+        "beard",
+        "shareFace",
+        "chapterStep",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-private character customization and story state."
+    }
+  }
+}

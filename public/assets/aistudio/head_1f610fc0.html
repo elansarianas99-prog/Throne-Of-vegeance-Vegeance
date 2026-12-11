@@ -1,0 +1,135 @@
+Head
+ · HTML
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ملحمة الأطلس — الفصل الأول: الخيانة</title>
+<meta name="claude:search" content="لعبة قصصية ثلاثية الأبعاد بأسلوب العصور الوسطى، تُلعب في المتصفح. تسجّل دخولك، تصنع شخصية بوجهك من صورة، تعيش كقروي ثم تنضم إلى نقابة مغامرين مع سيّاف وساحرة ومروّض وحوش، وتنتهي الرحلة بخيانة درامية في كهف. فيها مشاهد سينمائية وعالم مشترك مع لاعبين آخرين متصلين الآن.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e8c46a;--ink:#14100c;--panel:rgba(18,14,10,.9)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Cairo',Tahoma,sans-serif;color:#f3ead7;user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hide{display:none!important}
+#fade{position:fixed;inset:0;background:#000;opacity:1;pointer-events:none;transition:opacity 1s;z-index:40}
+#eyes{position:fixed;inset:0;pointer-events:none;z-index:30;display:none}
+#eyes i{position:absolute;left:-5%;right:-5%;background:#050302;box-shadow:0 0 60px 30px #050302}
+#eyes .t{top:0;height:50%}#eyes .b{bottom:0;height:50%}
+#blur{position:fixed;inset:0;pointer-events:none;z-index:29;backdrop-filter:blur(0px);display:none}
+#blood{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:31}
+#vig{position:fixed;inset:0;pointer-events:none;z-index:28;box-shadow:inset 0 0 200px rgba(160,0,0,0);transition:box-shadow .3s}
+#lb-t,#lb-b{position:fixed;left:0;right:0;height:0;background:#000;z-index:32;transition:height 1s;pointer-events:none}
+#lb-t{top:0}#lb-b{bottom:0}
+#sub{position:fixed;left:50%;bottom:9%;transform:translateX(-50%);width:min(900px,92%);text-align:center;z-index:33;display:none;pointer-events:none}
+#sub .sp{font-weight:800;color:var(--gold);font-size:18px;text-shadow:0 2px 6px #000}
+#sub .tx{font-size:26px;line-height:1.55;text-shadow:0 2px 8px #000,0 0 3px #000;font-weight:600}
+#sub .hint{font-size:12px;opacity:.55;margin-top:4px}
+#cap{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:45;background:#000;color:var(--gold)}
+#cap h1{font-size:64px;font-weight:800;text-shadow:0 0 40px rgba(232,196,106,.35)}
+#cap p{font-size:22px;color:#e9dcc0;margin-top:10px}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:10}
+#obj{position:absolute;right:18px;top:16px;max-width:320px;background:var(--panel);border:1px solid rgba(232,196,106,.45);border-radius:8px;padding:9px 14px;font-size:15px;line-height:1.55}
+#obj b{color:var(--gold);display:block;font-size:13px;letter-spacing:1px}
+#dist{color:#9ad0ff;font-size:13px}
+#prompt{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);background:rgba(0,0,0,.7);border:1px solid var(--gold);padding:6px 18px;border-radius:22px;font-weight:700;display:none}
+kbd{background:#2a2118;border:1px solid var(--gold);border-radius:4px;padding:0 7px;color:var(--gold);font-family:inherit}
+#online{position:absolute;left:18px;top:16px;background:var(--panel);border:1px solid rgba(232,196,106,.35);border-radius:20px;padding:4px 14px;font-size:14px}
+#chat{position:absolute;left:18px;bottom:60px;width:360px;max-height:200px;overflow:hidden;font-size:14px;display:flex;flex-direction:column;justify-content:flex-end}
+#chat div{padding:2px 8px;margin-top:2px;background:rgba(0,0,0,.45);border-radius:4px;text-shadow:0 1px 2px #000;transition:opacity 1s}
+#chat b{color:var(--gold)}
+#chatin{position:absolute;left:18px;bottom:18px;width:360px;pointer-events:auto;background:rgba(0,0,0,.75);border:1px solid var(--gold);color:#fff;border-radius:6px;padding:6px 10px;font:600 15px 'Cairo';display:none}
+#tags{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+#tags div{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;text-align:center;text-shadow:0 1px 3px #000}
+#tags .nm{font-weight:800;font-size:14px;color:#fff}
+#tags .bb{background:rgba(255,255,255,.92);color:#111;border-radius:10px;padding:2px 10px;font-size:14px;margin-bottom:3px;max-width:260px;white-space:normal;text-shadow:none}
+#heavy{position:absolute;left:50%;top:16px;transform:translateX(-50%);display:none;text-align:center;font-size:14px;color:#ffb0a0;text-shadow:0 1px 3px #000}
+#heavy .bar{width:200px;height:8px;background:rgba(0,0,0,.6);border:1px solid #a55;border-radius:4px;overflow:hidden;margin-top:3px}
+#heavy i{display:block;height:100%;width:100%;background:#d85a4a}
+#toast{position:fixed;left:0;right:0;top:20%;text-align:center;font-size:40px;font-weight:800;color:var(--gold);text-shadow:0 4px 14px #000;opacity:0;transition:opacity 1s;pointer-events:none;z-index:12}
+#toast small{display:block;font-size:18px;color:#fff;font-weight:400}
+.screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:20}
+.box{background:var(--panel);border:2px solid var(--gold);border-radius:12px;padding:22px 28px;max-width:560px;width:92%;max-height:92vh;overflow:auto;box-shadow:0 0 60px #000;line-height:1.7}
+.box h2{color:var(--gold);margin-bottom:6px}
+.btn{display:inline-block;background:linear-gradient(#7a5a1a,#4a3410);border:1px solid var(--gold);color:#fff;padding:7px 20px;margin:4px;border-radius:7px;cursor:pointer;font:700 16px 'Cairo';pointer-events:auto}
+.btn:hover{background:linear-gradient(#a37a22,#6a4a14)}.btn.dis{opacity:.4;pointer-events:none}
+.btn.big{font-size:22px;padding:10px 34px}
+#login{background:radial-gradient(ellipse at center,rgba(20,14,8,.25),rgba(0,0,0,.9));flex-direction:column;text-align:center}
+#login h1{font-size:72px;color:var(--gold);text-shadow:0 6px 30px #000,0 0 40px rgba(232,196,106,.35);font-weight:800;line-height:1.1}
+#login h3{font-weight:400;letter-spacing:5px;color:#e9dcc0;margin-bottom:22px}
+#login .who{margin:8px 0 14px;font-size:17px}
+#login .note{max-width:620px;font-size:13px;color:#cdbf9f;margin-top:16px;line-height:1.8;background:rgba(0,0,0,.5);padding:8px 16px;border-radius:8px}
+input[type=text]{background:#1c1610;border:1px solid var(--gold);color:#fff;border-radius:6px;padding:7px 12px;font:600 16px 'Cairo';width:100%;pointer-events:auto}
+#creator{justify-content:flex-start;pointer-events:none}
+#creator .box{pointer-events:auto;margin:0 3vw;max-width:470px}
+#creator label{display:block;margin-top:8px;font-size:14px;color:#e9dcc0}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{padding:3px 12px;border:1px solid rgba(232,196,106,.5);border-radius:16px;cursor:pointer;font-size:14px;pointer-events:auto}
+.chip.on{background:var(--gold);color:#222;font-weight:800}
+#crop{width:240px;height:240px;border:2px solid var(--gold);border-radius:8px;background:#000;cursor:grab;touch-action:none;pointer-events:auto}
+input[type=range]{width:240px;pointer-events:auto}
+input[type=color]{width:42px;height:28px;border:1px solid var(--gold);background:none;pointer-events:auto}
+#msg{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:50;background:rgba(0,0,0,.8);border:1px solid var(--gold);padding:6px 18px;border-radius:20px;display:none}
+#loading{background:#0b0805;flex-direction:column;z-index:60}
+#loading .lb{width:340px;height:10px;background:#2a2118;border:1px solid var(--gold);margin-top:14px;border-radius:5px;overflow:hidden}
+#loading .lb i{display:block;width:0;height:100%;background:var(--gold);transition:width .2s}
+#endbox{background:rgba(0,0,0,.6)}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="vig"></div><div id="eyes"><i class="t"></i><i class="b"></i></div>
+<canvas id="blood"></canvas>
+<div id="lb-t"></div><div id="lb-b"></div>
+<div id="tags"></div>
+<div id="hud" class="hide">
+  <div id="online">👥 1</div>
+  <div id="obj"><b>الهدف</b><span id="objt"></span><div id="dist"></div></div>
+  <div id="heavy">حمولة ثقيلة…<div class="bar"><i id="hvf"></i></div></div>
+  <div id="prompt"></div>
+  <div id="chat"></div>
+  <input id="chatin" type="text" maxlength="80" placeholder="اكتب رسالة ثم Enter…" autocomplete="off">
+</div>
+<div id="toast"></div>
+<div id="sub"><div class="sp" id="spk"></div><div class="tx" id="txt"></div><div class="hint">Space أو نقر للمتابعة</div></div>
+<div id="cap"><h1 id="caph"></h1><p id="capp"></p><div id="capb" style="margin-top:26px"></div></div>
+<div id="msg"></div>
+<div class="screen" id="loading"><div style="font-size:36px;color:var(--gold);font-weight:800">ملحمة الأطلس</div><div id="ltext" style="margin-top:8px">جاري بناء المدينة…</div><div class="lb"><i id="lbar"></i></div></div>
+ 
+<div class="screen hide" id="login">
+  <h1>ملحمة الأطلس</h1><h3>الفصل الأول · الخيانة</h3>
+  <div class="box" style="text-align:center">
+    <h2>تسجيل الدخول</h2>
+    <div class="who" id="who"></div>
+    <div id="nameRow"><input type="text" id="nameIn" maxlength="14" placeholder="اسم اللاعب (بدون Google)"></div>
+    <div style="margin-top:10px">
+      <span class="btn big" id="btnEnter">دخول</span>
+    </div>
+    <div style="margin-top:4px"><span class="btn dis" id="btnCont">متابعة شخصيتي</span><span class="btn" id="btnNew">شخصية جديدة</span></div>
+  </div>
+  <div class="note" id="loginNote"></div>
+</div>
+ 
+<div class="screen hide" id="creator">
+  <div class="box">
+    <h2>صناعة شخصيتك</h2>
+    <label>صورة وجهك (اختياري) — الصورة تبقى في متصفحك</label>
+    <div class="row"><span class="btn" id="btnPhoto">📷 اختر صورة</span><span class="btn" id="btnNoPhoto">بدون صورة</span><input type="file" id="file" accept="image/*" class="hide"></div>
+    <div id="cropWrap" class="hide">
+      <canvas id="crop" width="240" height="240"></canvas>
+      <div style="font-size:12px;color:#bbb">اسحب لتحريك الصورة، وبالمنزلق للتقريب. ضع الوجه في الوسط.</div>
+      <input type="range" id="zoom" min="1" max="4" step="0.01" value="1">
+    </div>
+    <label>الاسم</label><input type="text" id="cname" maxlength="14" value="">
+    <label>تسريحة الشعر</label>
+    <div class="row" id="hairs"><span class="chip on" data-v="short">قصير</span><span class="chip" data-v="long">طويل</span><span class="chip" data-v="bald">أصلع</span><span class="chip" data-v="cap">قبعة</span></div>
+    <div class="row" style="margin-top:6px">لون الشعر <input type="color" id="hairc" value="#2a1a10"> لون البشرة <input type="color" id="skinc" value="#d9a679"> لون القميص <input type="color" id="tunic" value="#7a6a4a"></div>
+    <label>اللحية</label><div class="row" id="beard"><span class="chip on" data-v="0">بدون</span><span class="chip" data-v="1">لحية</span></div>
+    <label style="display:flex;gap:8px;align-items:flex-start;pointer-events:auto"><input type="checkbox" id="share" checked style="margin-top:7px"> <span style="font-size:13px">أظهر وجهي للاعبين المتواجدين معي الآن (نسخة صغيرة جداً 36 بكسل، لا تُحفظ عند أحد)</span></label>
+    <div style="margin-top:10px"><span class="btn big" id="btnStart">ابدأ الحكاية</span></div>
+  </div>
+</div>
+ 

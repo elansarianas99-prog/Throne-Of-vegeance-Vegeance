@@ -1,0 +1,6 @@
+{
+  "name": "Throne of Vengeance: Vengeance — الفصل الأول: الخيانة",
+  "description": "لعبة قصصية ثلاثية الأبعاد بأسلوب العصور الوسطى مع وضع اللعب الجماعي وصناعة الشخصية من صورة وجهك.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
